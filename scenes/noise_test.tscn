@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://dapi0y7a4111t"]
+
+[ext_resource type="Script" uid="uid://ccmpd60ixuevq" path="res://scripts/noise_image_test.gd" id="1_5fdy0"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5fdy0"]
+noise_type = 0
+frequency = 0.005
+fractal_octaves = 3
+domain_warp_enabled = true
+domain_warp_type = 2
+domain_warp_frequency = 0.01
+domain_warp_fractal_octaves = 3
+metadata/_preview_in_3d_space_ = true
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+script = ExtResource("1_5fdy0")
+fastNoiseLite = SubResource("FastNoiseLite_5fdy0")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)

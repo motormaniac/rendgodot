@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://daroakm8ghxqa"]
+
+[ext_resource type="Script" uid="uid://bn7ruric3uri3" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://rlk16j3b8w5y" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://kbkdsisg8vtw" path="res://scripts/camera.gd" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://blufvgnbm2sxy" path="res://scenes/tilemap.tscn" id="2_yqjtg"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_lnu2h")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+script = ExtResource("1_yqjtg")
+
+[node name="Player" parent="." instance=ExtResource("1_uwrxv")]
+
+[node name="TileMapLayer" parent="." instance=ExtResource("2_yqjtg")]
+seed = 12390
+threshold = -0.5

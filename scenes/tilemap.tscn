@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://blufvgnbm2sxy"]
+
+[ext_resource type="Texture2D" uid="uid://c5hj6f8p1bgp8" path="res://assets/world/tiles.png" id="1_55lsm"]
+[ext_resource type="Script" uid="uid://ckypuarbmbuk4" path="res://scripts/tilemap.gd" id="2_38yc0"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_38yc0"]
+texture = ExtResource("1_55lsm")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+0:1/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+
+[sub_resource type="TileSet" id="TileSet_fofut"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_38yc0")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_38yc0"]
+noise_type = 2
+frequency = 0.0128
+fractal_octaves = 2
+fractal_lacunarity = 3.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fofut"]
+noise_type = 0
+
+[node name="TileMapLayer" type="TileMapLayer"]
+tile_set = SubResource("TileSet_fofut")
+script = ExtResource("2_38yc0")
+noise1 = SubResource("FastNoiseLite_38yc0")
+noise2 = SubResource("FastNoiseLite_fofut")
