@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://daroakm8ghxqa"]
+[gd_scene load_steps=6 format=3 uid="uid://daroakm8ghxqa"]
 
-[ext_resource type="Script" uid="uid://bn7ruric3uri3" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="Script" uid="uid://bn7ruric3uri3" path="res://scenes/game.gd" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://rlk16j3b8w5y" path="res://scenes/player.tscn" id="1_uwrxv"]
-[ext_resource type="Script" uid="uid://kbkdsisg8vtw" path="res://scripts/camera.gd" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://kbkdsisg8vtw" path="res://scenes/camera_2d.gd" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://blufvgnbm2sxy" path="res://scenes/tilemap.tscn" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://c5dkimuqnuo6u" path="res://scenes/tile_manager.gd" id="5_iywne"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_lnu2h")
@@ -12,9 +13,19 @@ script = ExtResource("1_lnu2h")
 zoom = Vector2(0.5, 0.5)
 position_smoothing_enabled = true
 script = ExtResource("1_yqjtg")
+enable_camera_control = true
+camera_speed = 1000.0
 
 [node name="Player" parent="." instance=ExtResource("1_uwrxv")]
 
 [node name="TileMapLayer" parent="." instance=ExtResource("2_yqjtg")]
-seed = 12390
-threshold = -0.5
+camera_zoom = 0.5
+randomize_seed = false
+grass_min_threshold = -0.3
+grass_max_threshold = 0.0
+stone_min_threshold = -1.0
+stone_max_threshold = -0.3
+
+[node name="TileManager" type="Node2D" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("5_iywne")
+camera = NodePath("../Camera2D")

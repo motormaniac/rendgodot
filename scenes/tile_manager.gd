@@ -1,10 +1,14 @@
-extends Sprite2D
+extends Node2D
 
-@export var fastNoiseLite:FastNoiseLite = FastNoiseLite.new()
+@export var camera:Camera2D
+@export var tile_map_layer:TileMapLayer
+
+var tile_last_cam_pos:Vector2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	texture = ImageTexture.create_from_image(fastNoiseLite.get_image(300,300))
+	pass # Replace with function body.
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
